@@ -19,7 +19,7 @@ $ git clone https://github.com/jklebes/IMEX_SfloW2D_v2 --branch=amd
 $ cd IMEX_SfloW2D_v2
 $ autoreconf
 $ ./configure --prefix=$PWD
-$ make FCFLAGS='' FC=amdflang LDFLAGS='' install
+$ make FCFLAGS='-fopenmp' FC=amdflang LDFLAGS='' install
 ```
 
 ### Create a python venv
@@ -35,13 +35,15 @@ $ . .venv/bin/activate
 Same instructions as in [/EXAMPLES/EXAMPLE_ETNA/README.txt]:
 
 ```bash
+(.venv) $ cd DEM
+(.venv) $ unzip *.zip
+(.venv) $ cd ..
 (.venv) $ python create_input_ellipsoid.py
 (.venv) $ ../../bin/IMEX_SfloW2D
 > ...
 > Time taken by iterations is 461.651952007 seconds                                                                    
 > Elapsed real time =  483.532 seconds  
 > ...
-
 ```
 
 
