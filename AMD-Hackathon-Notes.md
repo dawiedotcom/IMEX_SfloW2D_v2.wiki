@@ -15,7 +15,7 @@ $ which amdflang
 ```
 ### Get the code and generate the Makefile
 ```bash
-$ git clone https://github.com/jklebes/IMEX_SfloW2D_v2 --branch=lastworking
+$ git clone https://github.com/jklebes/IMEX_SfloW2D_v2 --branch=amd
 $ cd IMEX_SfloW2D_v2
 $ autoreconf
 $ ./configure --prefix=$PWD
