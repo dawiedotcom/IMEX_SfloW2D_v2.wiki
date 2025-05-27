@@ -53,5 +53,41 @@ Same instructions as in [/EXAMPLES/EXAMPLE_ETNA/README.txt]:
 > ...
 ```
 
+## Compiling with OpenMP GPU offloading
+
+```makefile
+
+TARGET=IMEX_SfloW2D
+
+FCFLAGS=-fopenmp -fopenmp-force-usm --offload-arch=gfx942
+LDFLAGS=-lflang_rt.hostdevice 
+
+SRC= parameters_2d.f90 \
+    complexify.f90 \
+    geometry_2d.f90 \
+    constitutive_2d.f90 \
+    solver_2d.f90 \
+    init_2d.f90 \
+    inpout_2d.f90 \
+    IMEX_SfloW2D.f90 
+
+OBJ=$(patsubst %.f90, %.o, $(SRC))
+
+$(info $(SRC))
+$(info $(OBJ))
+
+all : $(TARGET)
+
+%.o : %.f90
+        $(FC) $(FCFLAGS) -c -o $@ $<
+
+$(TARGET) : $(OBJ)
+        $(FC) $(FCFLAGS) $(LDFLAGS) -o $@ $(OBJ)
+
+.phony: clean
+clean:
+        rm -rf $(TARGET) *.o *.mod
+
+```
 
 
