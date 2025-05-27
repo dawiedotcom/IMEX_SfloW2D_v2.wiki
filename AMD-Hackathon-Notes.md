@@ -91,3 +91,7 @@ clean:
 ```
 
 
+## Resources
+
+  * [[1] Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
+  * [[2] AMD Next Gen Fortran Compiler - User Guide#Known Issues](https://github.com/amd/InfinityHub-CI/tree/main/fortran#known-issues)
