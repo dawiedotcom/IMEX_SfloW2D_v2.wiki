@@ -22,6 +22,27 @@ $ ./configure --prefix=$PWD
 $ make FCFLAGS='' FC=amdflang LDFLAGS='' install
 ```
 
+### Create a python venv
+
+Some of the examples require Python packages for pre and post-processing:
+```bash
+$ python -m venv .venv
+$ . .venv/bin/activate
+$ pip install numpy pandas netcdf4 matplotlib
+```
+
+### Run the Etna example
+Same instructions as in [/EXAMPLES/EXAMPLE_ETNA/README.txt]:
+
+```bash
+(.venv) $ python create_input_ellipsoid.py
+(.venv) $ ../../bin/IMEX_SfloW2D
+> ...
+> Time taken by iterations is 461.651952007 seconds                                                                    
+> Elapsed real time =  483.532 seconds  
+> ...
+
+```
 
 
 
