@@ -13,6 +13,13 @@ $ module load amdflang-new/rocm-afar-6.1.0
 $ which amdflang
 > /opt/rocmplus-6.4.0/rocm-afar-6.1.0/bin/amdflang
 ```
+
+### Enable CPU/GPU shared memory
+
+```bash
+export HSA_XNACK=1
+```
+
 ### Get the code and generate the Makefile
 ```bash
 $ git clone https://github.com/jklebes/IMEX_SfloW2D_v2 --branch=amd
