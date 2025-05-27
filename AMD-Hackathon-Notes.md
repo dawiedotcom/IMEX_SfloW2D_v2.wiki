@@ -28,7 +28,7 @@ Some of the examples require Python packages for pre and post-processing:
 ```bash
 $ python -m venv .venv
 $ . .venv/bin/activate
-$ pip install numpy pandas netcdf4 matplotlib
+(.venv) $ pip install numpy pandas netcdf4 matplotlib
 ```
 
 ### Run the Etna example
