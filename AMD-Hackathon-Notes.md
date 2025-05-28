@@ -96,7 +96,7 @@ clean:
 
 Based on the tutorial in [3].
 
- * Added rocxt.f90 with the `rocxt` [module](https://github.com/amd/HPCTrainingExamples/blob/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran/version2_roctxMarkers/test_mempool.f90)
+ * Added `rocxt.f90` with the `rocxt` [module](https://github.com/amd/HPCTrainingExamples/blob/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran/version2_roctxMarkers/test_mempool.f90) to the IMEX project's `src/` directory.
  * Added the following to a `.f90` file to include the module:
    ```fortran
    USE roctx, ONLY: roctxpop, roctxpush
