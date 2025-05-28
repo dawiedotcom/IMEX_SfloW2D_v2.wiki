@@ -92,8 +92,35 @@ clean:
 
 ```
 
+## Profiling
+
+Based on the tutorial in [3].
+
+ * Added rocxt.f90 with the =rocxt= [module](https://github.com/amd/HPCTrainingExamples/blob/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran/version2_roctxMarkers/test_mempool.f90)
+ * Added the following to a =.f90= file to include the module:
+   #+begin_src fortran
+   USE roctx, ONLY: roctxpop, roctxpush
+   USE ISO_C_BINDING,   ONLY: c_null_char
+   #+end_src
+ * Instrumented sections of the code with:
+   ```fortran
+     CALL rocxtpush("some label" // c_null_char)
+     ! ...
+     CALL rocxtpop("some label" // c_null_char)
+   ```
+ * Added the following link flags:
+   ```makefile
+   LDFLAGS+=-L${ROCM_PATH}/lib -lrocprofiler-sdk-roctx
+   ```
+ * Compiled and ran the profiler with
+   ```bash
+   rocprofv3 --sys-trace --marker-trace --output-format pftrace -- <bin_name>
+   ```
+   Which produced =.ptrace= files that can be visualised in [[https://ui.perfetto.dev][ui.perfetto.dev]].
+
 
 ## Resources
 
-  * [[1] Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
-  * [[2] AMD Next Gen Fortran Compiler - User Guide#Known Issues](https://github.com/amd/InfinityHub-CI/tree/main/fortran#known-issues)
+  * [1] [Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
+  * [2] [AMD Next Gen Fortran Compiler - User Guide#Known Issues](https://github.com/amd/InfinityHub-CI/tree/main/fortran#known-issues)
+  * [3] [Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
