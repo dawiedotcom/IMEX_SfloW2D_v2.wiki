@@ -104,9 +104,9 @@ Based on the tutorial in [1].
    ```
  * Instrumented sections of the code with:
    ```fortran
-     CALL rocxtpush("some label" // c_null_char)
-     ! ...
-     CALL rocxtpop("some label" // c_null_char)
+   CALL rocxtpush("some label" // c_null_char)
+   ! ...
+   CALL rocxtpop("some label" // c_null_char)
    ```
  * Added the following link flags:
    ```makefile
