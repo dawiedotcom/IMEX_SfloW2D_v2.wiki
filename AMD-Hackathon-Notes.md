@@ -116,7 +116,7 @@ Based on the tutorial in [3].
    ```bash
    rocprofv3 --sys-trace --marker-trace --output-format pftrace -- <bin_name>
    ```
-   Which produced =.ptrace= files that can be visualised in [[https://ui.perfetto.dev][ui.perfetto.dev]].
+   Which produced `.ptrace` files that can be visualised in [ui.perfetto.dev](https://ui.perfetto.dev).
 
 
 ## Resources
