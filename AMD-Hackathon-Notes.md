@@ -54,6 +54,8 @@ Same instructions as in [/EXAMPLES/EXAMPLE_ETNA/README.txt]:
 ```
 
 ## Compiling with OpenMP GPU offloading
+I place the following in the `src/Makefile.amd` and invoke 
+with `make -f Makefile.amd` from `src/`
 
 ```makefile
 
