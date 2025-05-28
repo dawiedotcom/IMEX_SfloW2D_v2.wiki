@@ -94,7 +94,7 @@ clean:
 
 ## Profiling
 
-Based on the tutorial in [3].
+Based on the tutorial in [1].
 
  * Added `rocxt.f90` with the `rocxt` [module](https://github.com/amd/HPCTrainingExamples/blob/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran/version2_roctxMarkers/test_mempool.f90) to the IMEX project's `src/` directory.
  * Added the following to a `.f90` file to include the module:
@@ -123,4 +123,3 @@ Based on the tutorial in [3].
 
   * [1] [Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
   * [2] [AMD Next Gen Fortran Compiler - User Guide#Known Issues](https://github.com/amd/InfinityHub-CI/tree/main/fortran#known-issues)
-  * [3] [Excercise rocprofv3 with roctx-markers: Dynamic memory allocations and memory pool on MI300A](https://github.com/amd/HPCTrainingExamples/tree/main/Rocprofv3/OpenMP/Allocations_and_MemoryPool_MI300A/Fortran)
