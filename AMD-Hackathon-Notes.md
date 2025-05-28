@@ -112,7 +112,7 @@ Based on the tutorial in [1].
    ```makefile
    LDFLAGS+=-L${ROCM_PATH}/lib -lrocprofiler-sdk-roctx
    ```
- * Compiled and ran the profiler with
+ * Compiled the code and ran the profiler (from one of the example directories) with:
    ```bash
    rocprofv3 --sys-trace --marker-trace --output-format pftrace -- <bin_name>
    ```
